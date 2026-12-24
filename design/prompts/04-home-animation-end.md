@@ -1,0 +1,3 @@
+Home, animation end. Design only the full-screen hero of the Late Night Cravings landing page at the end of its scroll animation.
+Same header, colours and flat layered illustration style. A huge black ramen bowl fills the lower centre of the screen: orange broth, wavy noodles, spring onion, chilli, and the moon has become the yolk of a halved boiled egg resting in the broth. Chopsticks lift a bundle of noodles from the bowl, steam rises. The hills are small dark shapes at the left and right edges. Large headline above the bowl: "Craving? We've got you." with one button "See the menu".
+Everything else stays the same as the home page.

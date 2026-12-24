@@ -1,0 +1,153 @@
+#ask {
+  margin: auto;
+  width: min(440px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  border-radius: 20px;
+  background: var(--raised);
+  overflow: hidden auto;
+  opacity: 0;
+  transform: translateY(18px) scale(.97);
+  transition: transform .28s var(--out), opacity .2s ease, overlay .28s allow-discrete, display .28s allow-discrete;
+}
+#ask[open] {
+  opacity: 1;
+  transform: none;
+}
+
+@starting-style {
+  #ask[open] {
+    opacity: 0;
+    transform: translateY(18px) scale(.97);
+  }
+}
+.ask-art {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: #0B0A14 url(../images/brand/gangtok-night.webp) 82% 46%/210%;
+}
+.ask-art::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 64px;
+  background: linear-gradient(transparent, var(--raised) 90%);
+}
+.egg {
+  position: absolute;
+  left: 28%;
+  top: 32px;
+  width: 92px;
+  height: 92px;
+  margin-left: -46px;
+  transform: translateY(16px);
+  transition: transform .4s var(--out);
+}
+.egg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.egg svg {
+  position: absolute;
+  left: -42%;
+  top: -28%;
+  width: 184%;
+  height: auto;
+  fill: #FFF8EC;
+  transform: scale(.3);
+  opacity: 0;
+  transition: transform .45s var(--out), opacity .15s ease;
+}
+#ask[data-step="3"] .egg { transform: translateX(70px) rotate(-8deg); }
+#ask[data-step="3"] .egg svg {
+  transform: none;
+  opacity: 1;
+}
+#askClose {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(20, 16, 14, .82);
+}
+.ask-body { padding: 10px 26px 28px; }
+.ask-body h2 {
+  font-size: clamp(2.3rem, 9vw, 2.9rem);
+  outline: 0;
+}
+.ask-body p:not(.err) {
+  color: var(--soft);
+  margin: 12px 0 20px;
+}
+.ask-body p b {
+  color: var(--cream);
+  white-space: nowrap;
+}
+.ask-body label {
+  display: block;
+  font-weight: 600;
+  font-size: .95rem;
+  margin-bottom: 8px;
+}
+.ask-body small {
+  display: block;
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.ask-body small:empty { display: none; }
+.ask-body .wide { margin: 18px 0 12px; }
+.ask-body [aria-busy=true] { opacity: .65; }
+#demo {
+  color: var(--yolk);
+  margin-top: 4px;
+}
+.code {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.code input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: text;
+  font-size: 16px;
+}
+.code i {
+  height: 72px;
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  background: var(--night);
+  display: grid;
+  place-items: center;
+  font: 800 2.6rem/1 var(--head);
+  transition: border-color .15s ease;
+}
+.code input:focus~i.next { border-color: var(--orange); }
+.code input[aria-invalid=true]~i { border-color: #FF8A6B; }
+
+@media (max-height: 620px) {
+  .ask-art { height: 84px; }
+  .egg {
+    top: 0;
+    scale: .7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ask,
+  #ask[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    #ask[open] {
+      opacity: 0;
+      transform: none;
+    }
+  }
+}

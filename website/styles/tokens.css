@@ -1,0 +1,17 @@
+:root {
+  --night: #14100E;
+  --raised: #221A16;
+  --line: #4A382F;
+  --cream: #FFF3E2;
+  --soft: #D9C3B2;
+  --ink: #2A1610;
+  --orange: #F26A21;
+  --yolk: #FFB629;
+  --red: #C9341A;
+  --head: "Barlow Condensed", sans-serif;
+  --body: "Be Vietnam Pro", sans-serif;
+  --hand: "Caveat Brush", cursive;
+  --out: cubic-bezier(.23, 1, .32, 1);
+  --drawer: cubic-bezier(.32, .72, 0, 1);
+  --pad: clamp(20px, 5vw, 72px);
+}

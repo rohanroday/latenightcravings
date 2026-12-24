@@ -1,0 +1,3 @@
+Home, animation middle. Design only the full-screen hero of the Late Night Cravings landing page, halfway through a scroll animation.
+Same header, colours and illustration style as the home page. The headline and buttons are gone. The egg-yellow full moon has dropped to the centre of the screen. The Gangtok hillsides with lit windows are sliding apart to the left and right edges. A large black ramen bowl is rising from the bottom edge, only its rim and orange broth visible, with the first wisps of steam. One hand-lettered line at the top: "The moon's out. So are we."
+Everything else stays the same as the home page.

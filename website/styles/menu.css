@@ -1,0 +1,286 @@
+/* menu: a folded leaflet */
+.menu {
+  overflow-x: clip;
+  padding: clamp(24px, 4vw, 60px) 0 clamp(80px, 10vw, 130px);
+}
+.menu-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 14px 40px;
+}
+.menu-head h2 { font-size: clamp(3.6rem, 10vw, 9rem); }
+.menu-head p {
+  color: var(--soft);
+  max-width: 30ch;
+  font-size: 1.1rem;
+  padding-bottom: .5em;
+}
+.jump { display: none; }
+.leaflet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1480px;
+  margin: clamp(100px, 10vw, 150px) auto 0;
+  padding-inline: clamp(12px, 3vw, 40px);
+  perspective: 2400px;
+  perspective-origin: 50% 20%;
+}
+.fold {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(40px, 4vw, 60px);
+  padding: 0 clamp(18px, 2.2vw, 36px) clamp(28px, 3vw, 44px);
+  background: var(--cream) url(../images/menu/grain.png);
+  color: var(--ink);
+  --plus: var(--orange);
+  --sign: #200D04;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #0B0605;
+  opacity: 0;
+}
+.cat { position: relative; }
+.fold-1 {
+  background-color: var(--orange);
+  --plus: var(--ink);
+  --sign: var(--cream);
+  transform-origin: 100% 50%;
+  border-radius: 6px 0 0 6px;
+}
+.fold-2 {
+  z-index: 1;
+  box-shadow: inset 14px 0 18px -14px rgba(42, 22, 16, .4), inset -14px 0 18px -14px rgba(42, 22, 16, .4);
+}
+.fold-3 {
+  transform-origin: 0 50%;
+  border-radius: 0 6px 6px 0;
+}
+.cat { scroll-margin-top: 150px; }
+.cat-top {
+  position: relative;
+  display: flex;
+  align-items: end;
+  min-height: 190px;
+  margin-bottom: 14px;
+}
+.dish {
+  position: absolute;
+  right: -4%;
+  bottom: 18px;
+  width: 64%;
+  height: auto;
+  filter: drop-shadow(0 14px 12px rgba(42, 16, 6, .42));
+  transition: transform .6s var(--out), opacity .25s ease;
+}
+.dish.wait {
+  opacity: 0;
+  transform: translateY(-34px) scale(1.07) rotate(-5deg);
+}
+.cat h3 {
+  position: relative;
+  font-size: clamp(2.5rem, 3.7vw, 3.7rem);
+  line-height: .9;
+}
+.cat h3 span {
+  display: inline-block;
+  background: var(--orange);
+  padding: .14em .3em .16em;
+  margin-left: -.18em;
+  clip-path: polygon(0 9%, 98% 0, 100% 91%, 2% 100%);
+  color: #200D04;
+}
+.fold-1 h3 span {
+  background: var(--ink);
+  color: var(--cream);
+}
+.cat-ramen .cat-top { min-height: clamp(230px, 21vw, 330px); }
+.cat-ramen .dish {
+  width: 104%;
+  right: -9%;
+  bottom: 34px;
+}
+.cat-ramen h3 { font-size: clamp(4rem, 7vw, 6.8rem); }
+.cat-ramen h3 span {
+  background: none;
+  color: var(--ink);
+  padding: 0;
+  margin: 0;
+  clip-path: none;
+  color: var(--cream);
+  text-shadow: 0 3px 0 rgba(42, 16, 6, .9);
+}
+.cat-spicy .cat-top,
+.cat-chinese .cat-top {
+  min-height: clamp(200px, 17vw, 262px);
+}
+.cat-spicy .dish { width: 88%; }
+.cat-chinese .dish { width: 80%; }
+.cat-rice .dish { width: 62%; }
+.cat-salads .cat-top { min-height: clamp(200px, 19vw, 290px); }
+.cat-salads .dish { width: 78%; }
+.leaflet ul {
+  list-style: none;
+  padding: 0;
+}
+.leaflet li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+}
+.leaflet .n {
+  font: 800 1.42rem/1.05 var(--head);
+  text-transform: uppercase;
+  letter-spacing: -.005em;
+}
+.cat em {
+  display: block;
+  font: 400 1.2rem/1 var(--hand);
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+.dots {
+  flex: 1;
+  min-width: 10px;
+  height: .4em;
+  translate: 0 .3em;
+  background: radial-gradient(circle, rgba(42, 22, 16, .55) 1.1px, transparent 1.5px) 0 50%/8px 4px repeat-x;
+}
+.leaflet .price {
+  color: var(--ink);
+  font-size: 1.5rem;
+}
+.cat .slot {
+  margin-right: -5px;
+  flex: none;
+}
+.leaflet .price { flex: none; }
+.cat .add {
+  position: relative;
+  color: var(--sign);
+  border: 0;
+  isolation: isolate;
+}
+.cat .add::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--plus);
+  z-index: -1;
+  transition: transform .2s var(--out);
+}
+.cat .step {
+  background: var(--plus);
+  color: var(--sign);
+  height: 40px;
+  margin-right: 5px;
+}
+.cat .step button { width: 36px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .cat .add:hover::before { transform: scale(1.16); }
+  .combo:hover>img { rotate: 0deg; }
+}
+.back {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--ink);
+  color: var(--cream);
+  padding: 26px 26px 28px;
+  clip-path: polygon(0 3%, 99% 0, 100% 98%, 1.5% 100%);
+}
+.back .hand { color: var(--yolk); }
+.back h3 {
+  font: 800 clamp(2.4rem, 3.6vw, 3.5rem)/.95 var(--head);
+  text-transform: uppercase;
+}
+.back ul { margin: 14px 0 20px; }
+.back li { min-height: 34px; }
+.back .n {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+.back .price {
+  color: var(--yolk);
+  font-size: 1.25rem;
+}
+.back .dots { background-image: radial-gradient(circle, rgba(255, 243, 226, .4) 1.1px, transparent 1.5px); }
+.back .btn {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 999px) {
+  .jump {
+    position: sticky;
+    top: 69px;
+    z-index: 12;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--night);
+    padding: 8px var(--pad);
+    margin-top: 14px;
+  }
+  .jump a {
+    padding: 0 16px;
+    min-height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 99px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .jump [aria-current] {
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .leaflet {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+    margin-top: clamp(70px, 20vw, 130px);
+    perspective: none;
+  }
+  .fold {
+    padding-top: 44px;
+    padding-inline: 22px;
+    box-shadow: none !important;
+  }
+  .fold-1 {
+    padding-top: 0;
+    border-radius: 6px 6px 0 0;
+  }
+  .fold-3 { border-radius: 0 0 6px 6px; }
+  .cat-ramen .cat-top { min-height: clamp(230px, 62vw, 390px); }
+  .cat-ramen h3 { font-size: clamp(4.8rem, 24vw, 8rem); }
+  .cat h3 { font-size: clamp(2.7rem, 13vw, 4rem); }
+  .cat-spicy .cat-top,
+  .cat-chinese .cat-top {
+    min-height: clamp(200px, 58vw, 330px);
+  }
+  .cat-rice .cat-top,
+  .cat-salads .cat-top {
+    min-height: clamp(170px, 48vw, 280px);
+  }
+  .leaflet li {
+    min-height: 54px;
+    gap: 7px;
+  }
+  .back li { min-height: 38px; }
+  .cat .step button { width: 34px; }
+  .back { margin-top: 6px; }
+  .back h3 { font-size: 3rem; }
+}

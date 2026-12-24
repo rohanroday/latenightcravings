@@ -1,0 +1,202 @@
+/* hero */
+.hero { height: 340vh; }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #100C0D;
+}
+.sky,
+.sky canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sky { background: linear-gradient(#0E0B10, #1B1311 62%, #2A1A12); }
+.halo {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 900px;
+  height: 900px;
+  margin: -450px 0 0 -450px;
+  background: radial-gradient(closest-side, rgba(255, 182, 41, .2), rgba(255, 182, 41, .06) 45%, transparent);
+  will-change: transform;
+}
+.hills {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  will-change: transform;
+}
+.moon {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 260px;
+  margin: -130px 0 0 -130px;
+  will-change: transform;
+  filter: drop-shadow(5px 8px 7px rgba(0, 0, 0, .35));
+}
+.moon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.bowl {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.b-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 30px rgba(0, 0, 0, .55));
+}
+.b-sticks {
+  position: absolute;
+  left: 35.34%;
+  top: -137.5%;
+  width: 185.5%;
+  max-width: none;
+  will-change: transform;
+}
+.b-clip {
+  position: absolute;
+  left: 38.9%;
+  width: 19.83%;
+  top: -70%;
+  height: 90.5%;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(#000 97%, transparent);
+  mask: linear-gradient(#000 97%, transparent);
+}
+.b-clip img {
+  position: absolute;
+  left: 0;
+  top: 60%;
+  width: 100%;
+  will-change: transform;
+}
+.b-steam {
+  position: absolute;
+  left: 62%;
+  top: -29%;
+  width: 24%;
+  height: auto;
+  fill: #E9D9CB;
+  opacity: 0;
+}
+.b-steam path {
+  animation: steam 5s ease-in-out infinite alternate;
+  opacity: .16;
+  transform-origin: 50% 100%;
+}
+.asleep .b-steam path { animation-play-state: paused; }
+.b-steam path+path {
+  animation-duration: 6.5s;
+  animation-delay: -2s;
+}
+
+@keyframes steam {
+  from { transform: translateY(8px) skewX(-4deg); }
+  to { transform: translateY(-10px) skewX(5deg); }
+}
+.copy {
+  position: absolute;
+  left: var(--pad);
+  top: max(104px, 15vh);
+  width: min(44vw, 640px);
+  will-change: transform, opacity;
+}
+.copy h1,
+.copy h2 {
+  font-size: clamp(3.6rem, 8.4vw, 7.75rem);
+  line-height: .86;
+}
+.copy p:not(.hand) {
+  font-size: clamp(1rem, 1.35vw, 1.2rem);
+  max-width: 30ch;
+  margin-top: 22px;
+}
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.copy .hand {
+  margin-top: 22px;
+  width: max-content;
+  max-width: 100%;
+  background: #14100E;
+  border-radius: 99px;
+  padding: 7px 18px 8px;
+  margin-left: -4px;
+  color: var(--yolk);
+  font-size: 1.3rem;
+}
+.copy .hand:empty { display: none; }
+.copy-b { visibility: hidden; }
+
+/* until the script has sized the artwork, show only the sky and the words */
+.stage:not(.ready) :is(.bowl, .moon, .hills, .halo) { visibility: hidden; }
+.ready :is(.moon, .hills) { animation: arrive .5s ease; }
+@keyframes arrive { from { opacity: 0; } }
+.copy-mid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 19vh;
+  text-align: center;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  opacity: 0;
+  padding-inline: 20px;
+}
+.copy-a>* { animation: rise .9s var(--out) backwards; }
+.copy-a>:nth-child(2) { animation-delay: .08s; }
+.copy-a>:nth-child(3) { animation-delay: .16s; }
+.copy-a>:nth-child(4) { animation-delay: .24s; }
+
+@keyframes rise {
+  from { transform: translateY(22px); }
+}
+
+@media (max-width: 860px) {
+  .copy {
+    width: auto;
+    right: var(--pad);
+    top: max(214px, 27svh);
+  }
+  .copy h1,
+  .copy h2 {
+    font-size: clamp(3.8rem, 19vw, 6rem);
+  }
+  .copy p:not(.hand) {
+    margin-top: 14px;
+    max-width: 32ch;
+  }
+  .row { margin-top: 18px; }
+  .row .btn { padding: 0 20px; }
+  .copy .hand { margin-top: 14px; }
+  .copy-b { top: max(88px, 11svh); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+  }
+  .copy-b,
+  .copy-mid {
+    display: none;
+  }
+}

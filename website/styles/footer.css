@@ -1,0 +1,74 @@
+footer {
+  background: #0D0A09;
+  padding: clamp(64px, 8vw, 110px) 0 0;
+  overflow: clip;
+}
+.foot-sky {
+  position: relative;
+  height: clamp(330px, 38vw, 760px);
+  margin-top: 0;
+  overflow: hidden;
+}
+.foot-hills {
+  position: absolute;
+  right: 0;
+  bottom: -8%;
+  width: max(100%, 900px);
+  max-width: none;
+  height: auto;
+}
+.foot-moon {
+  position: absolute;
+  left: 34%;
+  top: 4%;
+  width: clamp(110px, 13vw, 190px);
+  aspect-ratio: 1;
+  will-change: transform;
+}
+.foot-moon img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+.big {
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  text-wrap: balance;
+}
+.nums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin: 48px 0 64px;
+}
+.nums strong {
+  display: block;
+  font: 800 clamp(2.6rem, 5vw, 4.2rem)/1 var(--head);
+  margin-bottom: 16px;
+}
+.nums .btn { margin: 0 8px 8px 0; }
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  color: var(--soft);
+}
+.foot a {
+  text-underline-offset: 4px;
+  padding: 8px 0;
+}
+
+@media (max-width: 860px) {
+  .nums { grid-template-columns: 1fr; }
+  .foot-sky { margin-top: 24px; }
+  .foot-hills {
+    right: auto;
+    left: -40px;
+    width: 780px;
+  }
+  .foot-moon {
+    left: 52%;
+    top: 2%;
+  }
+}
