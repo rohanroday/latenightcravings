@@ -1,6 +1,7 @@
 # Motion map
 section | what moves | why | trigger | easing and duration | reduced motion
 ---|---|---|---|---|---
+Splash | Crescent fills to a full moon over the name, then the same moon moves to its place while the hills rise | Introduces the shop and leads into the first screen | First page load of a visit; tap, scroll or key ends it early | 2.1s, then 1.15s ease-in-out | Not shown
 Hero (main) | Moon sinks, hills part, bowl rises, moon lands as the egg, noodles lift, steam | Tells the whole idea: midnight becomes dinner | Scroll, both directions | Scroll linked | Still picture of the finished bowl
 Combos | Posters slide sideways into place | Shows there are more to swipe | Enters view | 500ms ease-out, 60ms apart | Already in place
 Menu | Side folds open flat, dishes are set down | It is a real folded menu | Scroll (desktop), enters view (dishes) | Scroll linked, 600ms ease-out | Already open

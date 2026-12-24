@@ -1,0 +1,116 @@
+/* The splash: a crescent fills to a full moon over the shop's name, then the same moon takes its place in the
+   first screen. .splashing = playing now. .intro = it played on this visit. Timed by js/motion/splash.js */
+.splash,
+.phase { display: none; }
+
+.intro .splash {
+  position: absolute;
+  inset: auto 0;
+  top: calc(50vh + min(5vw, 5vh));
+  top: calc(50svh + min(5vw, 5svh));
+  display: flex;
+  justify-content: center;
+  gap: .15em;
+  font: 800 min(9.4vw, 20vh)/.92 var(--head);
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.intro:not(.named) .splash { visibility: hidden; } /* no flash of a stand-in font */
+.splash span {
+  overflow: hidden;
+  padding: .04em .03em;
+}
+.splash b {
+  display: block;
+  font-weight: inherit;
+  transform: translateY(112%);
+  transition: transform .42s var(--in-out);
+}
+.splashing.named .splash b { transform: none; transition: transform .8s var(--out) .35s; }
+.splashing.named .splash span + span b { transition-delay: .43s; }
+
+/* while it plays, the first screen shows only the sky, the moon and the name */
+.splashing :is(.top, .bowl, .copy) { visibility: hidden !important; }
+.splashing .stage .hills { visibility: visible; translate: 0 100%; } /* drawn below the screen, so rising is smooth */
+.splashing .stage #stars { opacity: 0; }
+.intro #stars { transition: opacity .9s ease; }
+.splashing .stage :is(.moon, .halo) {
+  left: 50%;
+  top: calc(50vh - var(--splash-up));
+  top: calc(50svh - var(--splash-up));
+  opacity: 0;
+  visibility: visible;
+}
+.splashing .stage .moon { transform: scale(var(--splash-moon)) !important; }
+.splashing .stage .halo { transform: scale(.8) !important; opacity: 0 !important; }
+.splashing.lit .stage .moon { animation: splash-in .5s ease both; }
+.splashing.lit .stage .halo { opacity: 1 !important; transition: opacity 1.2s ease .5s; }
+
+/* the dark side of the moon slides away */
+.intro .phase {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.phase i {
+  position: absolute;
+  inset: -2%;
+  border-radius: 50%;
+  background: #1A1314;
+  transform: translate(13%, -8%);
+}
+.lit .phase i { animation: moon-fills 1.35s var(--in-out) .2s both; }
+.intro:not(.splashing) .phase { visibility: hidden; }
+
+/* the first screen arrives as the moon moves over */
+.intro .ready :is(.moon, .hills) { animation: none; }
+.splashing.lit .stage.ready .moon { animation: splash-in .5s ease both; }
+.intro:not(.splashing) .top { animation: splash-in .6s ease calc(var(--splash-copy) + .2s) backwards; }
+.intro:not(.splashing) .copy-a>* { animation: splash-copy .8s var(--out) var(--splash-copy) backwards; }
+.intro:not(.splashing) .copy-a>:nth-child(2) { animation-delay: calc(var(--splash-copy) + .08s); }
+.intro:not(.splashing) .copy-a>:nth-child(3) { animation-delay: calc(var(--splash-copy) + .16s); }
+.intro:not(.splashing) .copy-a>:nth-child(4) { animation-delay: calc(var(--splash-copy) + .24s); }
+
+@keyframes splash-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes splash-copy { from { opacity: 0; transform: translateY(22px); } }
+@keyframes moon-fills {
+  from { transform: translate(13%, -8%); }
+  to { transform: translate(90%, -58%); }
+}
+
+/* moon size, moon height above the middle, and when the headline follows the moon */
+:root {
+  --splash-moon: .9;
+  --splash-up: min(13vw, 15vh);
+  --splash-copy: .5s;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --splash-moon: .62;
+    --splash-up: 88px;
+    --splash-copy: .72s; /* on phones the moon passes behind the headline, so it waits */
+  }
+  .intro .splash {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    font-size: min(21vw, 15vh);
+  }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  :root {
+    --splash-moon: .9;
+    --splash-up: 125px;
+  }
+}
+@media (max-height: 560px) {
+  :root {
+    --splash-moon: .42;
+    --splash-up: 15vh;
+  }
+}

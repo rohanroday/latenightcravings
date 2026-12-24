@@ -6,9 +6,11 @@ import { listenForSteps } from "./components/stepper.js";
 import { mountContact, mountKitchenClock } from "./components/contact.js";
 import { mountNumberPopup } from "./components/number-popup.js";
 import { mountHero } from "./motion/hero-scene.js";
+import { mountSplash } from "./motion/splash.js";
 import { mountPageScenes } from "./motion/page-scenes.js";
 
 mountHero();
+mountSplash(); // after the hero has placed the moon
 mountKitchenClock();
 mountCombos();
 mountMenu();

@@ -16,6 +16,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/brand/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="images/brand/icon-180.png">
+<!-- Splash: plays once per visit. Skipped for reduced motion and for links to a section. See js/motion/splash.js -->
+<script>
+(function (root) {
+  try {
+    if (location.hash.length > 1 || location.protocol === "file:" || matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("lnc-splash")) return;
+    sessionStorage.setItem("lnc-splash", "1");
+  } catch (e) { return; }
+  root.classList.add("intro", "splashing");
+  setTimeout(function () { root.classList.remove("splashing"); }, 6000); // never get stuck if a script fails to load
+})(document.documentElement);
+</script>
+<link rel="preload" as="image" href="images/hero/moon.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Caveat+Brush&display=swap">
@@ -23,6 +35,7 @@
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/header.css">
 <link rel="stylesheet" href="styles/hero.css">
+<link rel="stylesheet" href="styles/splash.css">
 <link rel="stylesheet" href="styles/combos.css">
 <link rel="stylesheet" href="styles/menu.css">
 <link rel="stylesheet" href="styles/sections.css">
@@ -55,6 +68,7 @@
 <link rel="modulepreload" href="js/motion/page-scenes.js">
 <link rel="modulepreload" href="js/motion/reveal.js">
 <link rel="modulepreload" href="js/motion/scroll.js">
+<link rel="modulepreload" href="js/motion/splash.js">
 <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -95,7 +109,7 @@
       <img class="b-sticks" id="sticks" src="images/hero/sticks.webp" alt="">
       <div class="b-clip"><img id="noodles" src="images/hero/noodles.webp" alt=""></div>
     </div>
-    <div class="moon" id="moon" aria-hidden="true"><img src="images/hero/moon.webp" alt=""><img id="craters" src="images/hero/craters.webp" alt=""></div>
+    <div class="moon" id="moon" aria-hidden="true"><img src="images/hero/moon.webp" alt=""><img id="craters" src="images/hero/craters.webp" alt=""><span class="phase"><i></i></span></div>
     <img class="hills" id="hills" src="images/hero/hills.webp" width="2752" height="1536" alt="" aria-hidden="true">
 
     <div class="copy copy-a" id="copyA">
@@ -109,8 +123,21 @@
       <h2>Craving? We've got you.</h2>
       <div class="row"><a class="btn primary" href="#combos">Start with a combo</a></div>
     </div>
+    <p class="splash" aria-hidden="true"><span><b>Late Night</b></span><span><b>Cravings</b></span></p>
   </div>
 </section>
+<script>
+// start the splash as soon as the moon and the lettering have arrived, without waiting for the rest of the page
+(function (root) {
+  if (!root.classList.contains("splashing")) return;
+  function lit() { window.splashLit = performance.now(); root.classList.add("lit"); }
+  document.querySelector("#moon img").decode().then(lit, lit);
+  // without its own lettering (or if that comes too late to read) the splash is just the moon
+  document.fonts.load('800 1em "Barlow Condensed"').then(function (found) {
+    if (found.length && !(performance.now() - window.splashLit > 1200)) root.classList.add("named");
+  }, function () {});
+})(document.documentElement);
+</script>
 
 <!-- Combos: filled from js/data/menu.js -->
 <section class="combos" id="combos">
