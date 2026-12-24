@@ -5,6 +5,7 @@
   border-radius: 20px;
   background: var(--raised);
   overflow: hidden auto;
+  overscroll-behavior: contain;
   opacity: 0;
   transform: translateY(18px) scale(.97);
   transition: transform .28s var(--out), opacity .2s ease, overlay .28s allow-discrete, display .28s allow-discrete;

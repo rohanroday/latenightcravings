@@ -22,6 +22,8 @@ Landing page for a late-night food delivery kitchen in Gangtok. Plain HTML, CSS 
 | Colours and fonts | `website/styles/tokens.css` |
 | The WhatsApp message | `website/js/lib/whatsapp.js` |
 
+**Scrolling feel:** `GLIDE` in `website/js/motion/smooth-scroll.js`. Smooth scrolling uses [Lenis](https://github.com/darkroomengineering/lenis) 1.3.32 (MIT licence), kept in `website/js/vendor/`. In Next.js, delete that copy and run `npm install lenis`.
+
 ## Moving to Next.js later
 
 The code is split so most of it moves without being rewritten.

@@ -1,6 +1,7 @@
 // The main animation: the moon sinks over Gangtok and lands in a bowl of ramen as the egg yolk.
 // Tied to scroll, so it plays forwards and backwards. p runs from 0 (top of the page) to 1 (bowl served).
 import { clamp, reduced } from "./scroll.js";
+import { isGliding } from "./smooth-scroll.js";
 
 const $ = id => document.getElementById(id);
 const during = (p, from, to) => clamp((p - from) / (to - from));
@@ -11,7 +12,8 @@ const mix = (a, b, t) => a + (b - a) * t;
 // where the egg's empty centre sits in bowl.webp, which is 1392px wide
 const BOWL_WIDTH = 1392, YOLK = { x: 325, y: 451, r: 103, squash: .885 };
 const HILLS_RATIO = 2752 / 1536, MOON_RADIUS = 130;
-const CATCH_UP = 10.5; // how quickly the picture follows the scroll, per second. The same on 60Hz and 120Hz screens
+const CATCH_UP = 10.5, CATCH_UP_GLIDING = 60; // how quickly the picture follows the scroll, per second. The same on 60Hz and 120Hz screens.
+// While Lenis glides, the scroll is already smooth, so the picture stays right with it
 
 export function mountHero() {
   const hero = $("hero"), stage = hero.querySelector(".stage");
@@ -80,7 +82,7 @@ export function mountHero() {
   function tick(now) {
     const gap = target - current, seconds = lastTime ? (now - lastTime) / 1000 : 1 / 60;
     lastTime = now;
-    current = Math.abs(gap) < .0006 ? target : current + gap * (1 - Math.exp(-CATCH_UP * seconds));
+    current = Math.abs(gap) < .0006 ? target : current + gap * (1 - Math.exp(-(isGliding() ? CATCH_UP_GLIDING : CATCH_UP) * seconds));
     draw(current);
     frame = current === target ? (lastTime = 0) : requestAnimationFrame(tick);
   }

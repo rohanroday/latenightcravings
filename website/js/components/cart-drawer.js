@@ -1,3 +1,4 @@
+import { goTo } from "../motion/smooth-scroll.js";
 import { shop } from "../data/shop.js";
 import { cart } from "../lib/cart.js";
 import { rupees } from "../lib/format.js";
@@ -54,7 +55,7 @@ export function mountCart() {
   drawer.addEventListener("change", drawMessage);
   document.addEventListener("click", event => {
     if (event.target.closest("[data-open-cart]")) drawer.showModal();
-    else if (event.target.closest("[data-to-menu]")) { drawer.close(); $("menu").scrollIntoView(); }
+    else if (event.target.closest("[data-to-menu]")) { drawer.close(); goTo($("menu")); }
   });
   $("send").addEventListener("click", () => {
     storage.set("lnc-who", { name: fields.name.value.trim(), address: fields.address.value.trim(), number: number() });

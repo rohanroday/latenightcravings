@@ -17,6 +17,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
+html.lenis { scroll-behavior: auto; } /* Lenis does the smoothing: js/motion/smooth-scroll.js */
 ::selection {
   background: var(--orange);
   color: var(--ink);
