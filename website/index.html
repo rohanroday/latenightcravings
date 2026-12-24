@@ -16,13 +16,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/brand/icon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="images/brand/icon-180.png">
-<!-- Splash: plays once per visit. Skipped for reduced motion and for links to a section. See js/motion/splash.js -->
+<!-- Splash: plays on every load and reload, from the top of the page. Skipped for reduced motion, the back button and links from elsewhere to a section. See js/motion/splash.js -->
 <script>
 (function (root) {
-  try {
-    if (location.hash.length > 1 || location.protocol === "file:" || matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("lnc-splash")) return;
-    sessionStorage.setItem("lnc-splash", "1");
-  } catch (e) { return; }
+  var visit = (performance.getEntriesByType("navigation")[0] || {}).type;
+  if (location.protocol === "file:" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  history.scrollRestoration = "manual"; // or a reload would jump back down the page. js/main.js looks after the back button
+  if (visit === "back_forward") return;
+  if (location.hash.length > 1) {
+    if (visit !== "reload") return;
+    history.replaceState(null, "", location.pathname + location.search); // a reload starts again from the top
+  }
   root.classList.add("intro", "splashing");
   setTimeout(function () { root.classList.remove("splashing"); }, 6000); // never get stuck if a script fails to load
 })(document.documentElement);

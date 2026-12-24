@@ -1,5 +1,5 @@
 /* The splash: a crescent fills to a full moon over the shop's name, then the same moon takes its place in the
-   first screen. .splashing = playing now. .intro = it played on this visit. Timed by js/motion/splash.js */
+   first screen. .splashing = playing now. .intro = it played on this load. Timed by js/motion/splash.js */
 .splash,
 .phase { display: none; }
 

@@ -1,5 +1,5 @@
 // Ends the splash: the moon travels from the middle of the screen to its place above Gangtok while the hills rise.
-// The page head decides whether it plays (once per visit, never with reduced motion) and starts it.
+// The page head decides whether it plays (every load and reload, never with reduced motion) and starts it.
 const HOLD = 2100, LONGEST = 3800; // ms after the moon appears, and the limit on a slow connection
 const TRAVEL = { duration: 1150, easing: "cubic-bezier(.77, 0, .175, 1)" };
 const RISE = { duration: 1300, easing: "cubic-bezier(.23, 1, .32, 1)", delay: 180, fill: "backwards" };
